@@ -1,0 +1,14 @@
+{
+  "resourceType": "Patient",
+  "id": "recent-hba1c",
+  "name": [
+    {
+      "family": "Demo",
+      "given": [
+        "recent-hba1c"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1968-05-12"
+}

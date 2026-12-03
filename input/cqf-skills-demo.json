@@ -1,0 +1,199 @@
+{
+  "resourceType": "ImplementationGuide",
+  "id": "fhir.cqf.skillsdemo",
+  "url": "http://fhir.org/guides/cqf/skills-demo/ImplementationGuide/fhir.cqf.skillsdemo",
+  "version": "0.1.0",
+  "name": "CQFSkillsDemo",
+  "title": "CQF Skills Demo Content IG",
+  "status": "draft",
+  "experimental": true,
+  "publisher": "Clinical Quality Framework (demo)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://github.com/cqframework"
+        }
+      ]
+    }
+  ],
+  "description": "A small, synthetic FHIR content implementation guide (a diabetes HbA1c monitoring recommendation with its CQL libraries, value sets and test cases) used to show how the cqf-skills plugins help develop and maintain content IGs.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+          "code": "001",
+          "display": "World"
+        }
+      ]
+    }
+  ],
+  "packageId": "fhir.cqf.skillsdemo",
+  "license": "CC0-1.0",
+  "fhirVersion": [
+    "4.0.1"
+  ],
+  "dependsOn": [
+    {
+      "id": "cql",
+      "uri": "http://hl7.org/fhir/uv/cql/ImplementationGuide/hl7.fhir.uv.cql",
+      "packageId": "hl7.fhir.uv.cql",
+      "version": "2.0.0"
+    },
+    {
+      "id": "crmi",
+      "uri": "http://hl7.org/fhir/uv/crmi/ImplementationGuide/hl7.fhir.uv.crmi",
+      "packageId": "hl7.fhir.uv.crmi",
+      "version": "2.0.0"
+    },
+    {
+      "id": "cpg",
+      "uri": "http://hl7.org/fhir/uv/cpg/ImplementationGuide/hl7.fhir.uv.cpg",
+      "packageId": "hl7.fhir.uv.cpg",
+      "version": "2.0.0"
+    }
+  ],
+  "definition": {
+    "resource": [
+      {
+        "reference": {
+          "reference": "Library/DemoCommon"
+        },
+        "name": "Demo Common",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Library/DiabetesHbA1cMonitoring"
+        },
+        "name": "Diabetes HbA1c Monitoring Logic",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Library/DiabetesHbA1cMonitoringTests"
+        },
+        "name": "Diabetes HbA1c Monitoring Tests",
+        "exampleBoolean": true
+      },
+      {
+        "reference": {
+          "reference": "PlanDefinition/hba1c-monitoring"
+        },
+        "name": "HbA1c Monitoring for Adults with Diabetes",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ActivityDefinition/order-hba1c-test"
+        },
+        "name": "Order HbA1c Test",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/diabetes"
+        },
+        "name": "Diabetes",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/hba1c-laboratory-test"
+        },
+        "name": "HbA1c Laboratory Test",
+        "exampleBoolean": false
+      }
+    ],
+    "page": {
+      "nameUrl": "toc.html",
+      "title": "Table of Contents",
+      "generation": "html",
+      "page": [
+        {
+          "nameUrl": "index.html",
+          "title": "Home",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "skills.html",
+          "title": "Developing This IG With CQF Skills",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "recommendation.html",
+          "title": "HbA1c Monitoring Recommendation",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "patterns.html",
+          "title": "Authoring Patterns",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "testing.html",
+          "title": "Testing",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "reference.html",
+          "title": "Library Reference",
+          "generation": "markdown",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-standards-status",
+              "valueCode": "informative"
+            }
+          ]
+        },
+        {
+          "nameUrl": "maintenance.html",
+          "title": "Maintaining This IG",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "changes.html",
+          "title": "Change Log",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "license.html",
+          "title": "License",
+          "generation": "markdown"
+        }
+      ]
+    },
+    "parameter": [
+      {
+        "code": "path-binary",
+        "value": "input/cql"
+      },
+      {
+        "code": "auto-oid-root",
+        "value": "2.25.136213402685249936685522890526873874279"
+      },
+      {
+        "code": "path-resource",
+        "value": "input/vocabulary/valueset"
+      },
+      {
+        "code": "apply-publisher",
+        "value": "true"
+      },
+      {
+        "code": "apply-version",
+        "value": "true"
+      },
+      {
+        "code": "apply-jurisdiction",
+        "value": "true"
+      },
+      {
+        "code": "apply-license",
+        "value": "true"
+      }
+    ]
+  }
+}

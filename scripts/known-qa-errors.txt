@@ -1,0 +1,2 @@
+# IG Publisher 3.0.9 defect: for an IG that depends on hl7.fhir.uv.cql 2.0.0, the effective data requirements Library gets the uv/cql FHIR-ModelInfo canonical but keeps the translator's built-in FHIRHelpers canonical, which no package defines (CqlSubSystem.java:1552-1573 rewrites only the ModelInfo). It can't be fixed in the IG, and ignoreWarnings.txt can't suppress an error. See maintenance.md.
+'http://hl7.org/fhir/Library/FHIRHelpers|4.0.1'

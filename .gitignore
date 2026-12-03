@@ -1,0 +1,13 @@
+# IG Publisher outputs and caches (skill: ig-publisher)
+input-cache/publisher.jar
+input-cache/txcache/
+input-cache/schemas/
+output/
+temp/
+template/
+# VS Code CQL extension results (skill: vscode-cql)
+input/tests/results/
+# Staging folder for scripts/apply.sh
+.apply/
+# Written into the IG root by IG Publisher 3.0.9 on every build
+Requirements-fromNarrative.json

@@ -1,0 +1,14 @@
+== Suppressed Messages ==
+
+# text/cql-identifier is the expression language CPG 2.0.0 uses for named CQL expressions; it is an R4B/R5 code, not in the R4 MimeType value set (skill: plan-definition)
+%The code provided (text/cql-identifier) could not be validated against the maximum value set%
+
+# The OID root is a UUID-based 2.25 OID (ITU-T X.667), unique without registration; this demo IG isn't in the IG registry
+%is not registered in https://github.com/FHIR/ig-registry/blob/master/oid-assignments.json%
+
+# Reported once per library, with no location, by the publisher's CQL translator 4.9.0. Every library here includes FHIRHelpers, and the test library declares no operands of its own; recheck after a publisher upgrade
+%An operand identifier reference is hiding another identifier of the same name.
+
+# The expansions are precomputed so the VS Code CQL extension and clinical-reasoning can use the value sets without a terminology server. Each has a used-codesystem parameter, yet IG Publisher 3.0.9 still reports both messages (observed)
+%it should list the system using the expansion parameter 'used-codesystem'
+This expansion has no parameters; in the absence of the parameters that controlled the expansion, systems may not be able to determine whether it is safe to use this expansion

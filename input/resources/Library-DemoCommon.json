@@ -1,0 +1,48 @@
+{
+  "resourceType": "Library",
+  "id": "DemoCommon",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "shareable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "computable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "publishable"
+    }
+  ],
+  "url": "http://fhir.org/guides/cqf/skills-demo/Library/DemoCommon",
+  "version": "0.1.0",
+  "name": "DemoCommon",
+  "title": "Demo Common",
+  "status": "draft",
+  "experimental": true,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "date": "2026-12-03",
+  "description": "Shared status codes and fluent functions for Condition and Observation, used by the logic libraries of this IG.",
+  "content": [
+    {
+      "id": "ig-loader-DemoCommon.cql",
+      "contentType": "text/cql"
+    }
+  ]
+}

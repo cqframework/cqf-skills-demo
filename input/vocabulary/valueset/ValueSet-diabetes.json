@@ -1,0 +1,80 @@
+{
+  "resourceType": "ValueSet",
+  "id": "diabetes",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablevalueset",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablevalueset",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablevalueset"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "shareable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "computable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "publishable"
+    }
+  ],
+  "url": "http://fhir.org/guides/cqf/skills-demo/ValueSet/diabetes",
+  "version": "0.1.0",
+  "name": "DiabetesVS",
+  "title": "Diabetes",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-03",
+  "description": "Diagnoses of diabetes mellitus. A small extensional value set for demonstration only; not a curated clinical value set.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "73211009",
+            "display": "Diabetes mellitus"
+          },
+          {
+            "code": "44054006",
+            "display": "Diabetes mellitus type 2"
+          },
+          {
+            "code": "46635009",
+            "display": "Diabetes mellitus type 1"
+          }
+        ]
+      }
+    ]
+  },
+  "expansion": {
+    "timestamp": "2026-12-03T00:00:00Z",
+    "parameter": [
+      {
+        "name": "used-codesystem",
+        "valueUri": "http://snomed.info/sct"
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "73211009",
+        "display": "Diabetes mellitus"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "44054006",
+        "display": "Diabetes mellitus type 2"
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "code": "46635009",
+        "display": "Diabetes mellitus type 1"
+      }
+    ]
+  }
+}

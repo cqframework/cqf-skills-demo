@@ -1,0 +1,80 @@
+{
+  "resourceType": "ValueSet",
+  "id": "hba1c-laboratory-test",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablevalueset",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablevalueset",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablevalueset"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "shareable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "computable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "publishable"
+    }
+  ],
+  "url": "http://fhir.org/guides/cqf/skills-demo/ValueSet/hba1c-laboratory-test",
+  "version": "0.1.0",
+  "name": "HbA1cLaboratoryTestVS",
+  "title": "HbA1c Laboratory Test",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-03",
+  "description": "Laboratory tests of hemoglobin A1c. A small extensional value set for demonstration only; not a curated clinical value set.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "4548-4",
+            "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+          },
+          {
+            "code": "17856-6",
+            "display": "Hemoglobin A1c/Hemoglobin.total in Blood by HPLC"
+          },
+          {
+            "code": "4549-2",
+            "display": "Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis"
+          }
+        ]
+      }
+    ]
+  },
+  "expansion": {
+    "timestamp": "2026-12-03T00:00:00Z",
+    "parameter": [
+      {
+        "name": "used-codesystem",
+        "valueUri": "http://loinc.org"
+      }
+    ],
+    "contains": [
+      {
+        "system": "http://loinc.org",
+        "code": "4548-4",
+        "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "17856-6",
+        "display": "Hemoglobin A1c/Hemoglobin.total in Blood by HPLC"
+      },
+      {
+        "system": "http://loinc.org",
+        "code": "4549-2",
+        "display": "Hemoglobin A1c/Hemoglobin.total in Blood by Electrophoresis"
+      }
+    ]
+  }
+}

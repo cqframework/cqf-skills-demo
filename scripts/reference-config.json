@@ -1,0 +1,19 @@
+{
+  "output": "input/pagecontent/reference.md",
+  "pagesDir": "input/pagecontent",
+  "packageId": "fhir.cqf.skillsdemo",
+  "intro": "Every CQL library this IG publishes, and every public declaration they define, with links to the pages that discuss them. FHIRHelpers comes from [Using CQL With FHIR 2.0.0](https://hl7.org/fhir/uv/cql/STU2/Library-FHIRHelpers.html) and isn't indexed here.",
+  "generatedBy": "python scripts/gen_library_reference.py scripts/reference-config.json --root .",
+  "discussionPages": [
+    {"file": "patterns.md", "title": "Authoring Patterns"},
+    {"file": "recommendation.md", "title": "HbA1c Monitoring Recommendation"},
+    {"file": "testing.md", "title": "Testing"}
+  ],
+  "libraries": [
+    {"name": "DemoCommon", "pages": ["patterns.md"]},
+    {"name": "DiabetesHbA1cMonitoring", "pages": ["recommendation.md"]}
+  ],
+  "testLibraries": [
+    {"name": "DiabetesHbA1cMonitoringTests", "tests": "DiabetesHbA1cMonitoring"}
+  ]
+}

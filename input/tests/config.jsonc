@@ -1,0 +1,9 @@
+// Settings for the VS Code CQL extension's Execute CQL and Debug Test Case (skill: vscode-cql).
+// Parameter values are CQL literals, and one bad value silently drops every parameter.
+{
+  "parameters": [
+    // Fix the evaluation point so the test cases' dates give the same results every day
+    { "name": "As Of", "type": "DateTime", "value": "@2026-12-01T00:00:00.000Z" }
+  ],
+  "resultFormat": "individual"
+}

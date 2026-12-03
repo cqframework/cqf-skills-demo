@@ -1,0 +1,14 @@
+{
+  "resourceType": "Patient",
+  "id": "no-diabetes",
+  "name": [
+    {
+      "family": "Demo",
+      "given": [
+        "no-diabetes"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1968-05-12"
+}

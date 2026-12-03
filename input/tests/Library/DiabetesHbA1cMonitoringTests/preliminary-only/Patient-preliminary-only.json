@@ -1,0 +1,14 @@
+{
+  "resourceType": "Patient",
+  "id": "preliminary-only",
+  "name": [
+    {
+      "family": "Demo",
+      "given": [
+        "preliminary-only"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1968-05-12"
+}

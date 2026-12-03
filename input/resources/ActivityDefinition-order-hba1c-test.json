@@ -1,0 +1,60 @@
+{
+  "resourceType": "ActivityDefinition",
+  "id": "order-hba1c-test",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-servicerequestactivity",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareableactivitydefinition",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishableactivitydefinition"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "shareable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "computable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "publishable"
+    }
+  ],
+  "url": "http://fhir.org/guides/cqf/skills-demo/ActivityDefinition/order-hba1c-test",
+  "version": "0.1.0",
+  "name": "OrderHbA1cTest",
+  "title": "Order HbA1c Test",
+  "status": "draft",
+  "experimental": true,
+  "subjectCodeableConcept": {
+    "coding": [
+      {
+        "code": "Patient",
+        "system": "http://hl7.org/fhir/resource-types"
+      }
+    ]
+  },
+  "date": "2026-12-03",
+  "description": "Proposes a hemoglobin A1c laboratory test for the patient.",
+  "kind": "ServiceRequest",
+  "profile": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-servicerequest",
+  "code": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/uv/cpg/CodeSystem/cpg-activity-type-cs",
+        "code": "order-service",
+        "display": "Order a service"
+      },
+      {
+        "code": "4548-4",
+        "system": "http://loinc.org",
+        "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+      }
+    ]
+  },
+  "intent": "proposal",
+  "priority": "routine",
+  "doNotPerform": false
+}
