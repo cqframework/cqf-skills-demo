@@ -11,10 +11,9 @@ an author, with an AI agent, **develop** content like this and **keep it correct
 dependencies and its tooling change. Each page says which skill helped with which file, and the
 [Skills Walkthrough](skills.html) gives prompts you can try against this repository. New to all this? Start with [Getting Started](getting-started.html).
 
-<div class="stu-note" markdown="1">
-All content in this IG is synthetic and for demonstration only. The value sets are small hand-picked
-code lists, not curated clinical value sets, and the recommendation is not clinical guidance.
-</div>
+> **Note:** All content in this IG is synthetic and for demonstration only. The value sets are small
+> hand-picked code lists, not curated clinical value sets, and the recommendation is not clinical
+> guidance.
 
 ### What's in this IG
 
