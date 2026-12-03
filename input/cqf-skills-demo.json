@@ -118,6 +118,11 @@
           "generation": "markdown"
         },
         {
+          "nameUrl": "getting-started.html",
+          "title": "Getting Started",
+          "generation": "markdown"
+        },
+        {
           "nameUrl": "skills.html",
           "title": "Developing This IG With CQF Skills",
           "generation": "markdown"

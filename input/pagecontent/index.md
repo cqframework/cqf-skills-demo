@@ -9,7 +9,7 @@ definition, synthetic test cases, a CQL test library and a generated library ref
 Its purpose is to show how the [cqf-skills](https://github.com/cqframework/cqf-skills) plugins help
 an author, with an AI agent, **develop** content like this and **keep it correct** as the IG, its
 dependencies and its tooling change. Each page says which skill helped with which file, and the
-[Skills Walkthrough](skills.html) gives prompts you can try against this repository.
+[Skills Walkthrough](skills.html) gives prompts you can try against this repository. New to all this? Start with [Getting Started](getting-started.html).
 
 <div class="stu-note" markdown="1">
 All content in this IG is synthetic and for demonstration only. The value sets are small hand-picked
