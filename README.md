@@ -10,8 +10,9 @@ carries:
 
 - a CPG recommendation **PlanDefinition** and service request **ActivityDefinition**, profiled with
   CRMI and CPG 2.0.0;
-- two **CQL libraries** (shared functions and the recommendation's logic) packaged as FHIR Libraries
-  that the IG Publisher compiles;
+- a **Measure** (a proportion measure of HbA1c testing) that complements the recommendation;
+- three **CQL libraries** (shared functions, the recommendation's logic and the measure's
+  population criteria) packaged as FHIR Libraries that the IG Publisher compiles;
 - two **value sets**;
 - seven synthetic **test cases** and a **CQL test library**;
 - a generated **Library Reference** page;
@@ -82,7 +83,8 @@ evidence on the [maintenance page](input/pagecontent/maintenance.md):
 - The IG Publisher (3.0.9) silently skips effective data requirements for any library canonical
   containing "example", and doesn't match a versioned library canonical.
 - For an IG depending on Using CQL With FHIR 2.0.0, it writes an unresolvable FHIRHelpers canonical
-  into the effective data requirements: one QA error the IG can't fix.
+  into the effective data requirements: a QA error, on the PlanDefinition and the Measure, that the
+  IG can't fix.
 - clinical-reasoning's file repository can't search by value set, so value set retrieves need
   in-memory filtering (now in the `plan-definition` skill's runner), and both it and the CQL language server pick one folder layout for the whole project, so where
   value sets must go depends on how the test cases are laid out.
@@ -95,7 +97,7 @@ evidence on the [maintenance page](input/pagecontent/maintenance.md):
 ig.ini                              names the IG resource and pins cqf.fhir.template#2.0.0
 input/cqf-skills-demo.json          the ImplementationGuide resource (pages, dependencies, parameters)
 input/cql/                          CQL libraries and cql-options.json (path-binary)
-input/resources/                    Libraries, PlanDefinition, ActivityDefinition
+input/resources/                    Libraries, PlanDefinition, ActivityDefinition, Measure
 input/examples/                     the test library's Library
 input/vocabulary/valueset/          value sets, with precomputed expansions
 input/tests/                        test cases and config.jsonc (VS Code CQL extension layout)

@@ -7,23 +7,26 @@ Each test case is a folder named with the patient's id, under
 `input/tests/Library/DiabetesHbA1cMonitoringTests/`, holding one resource per file, named
 `<ResourceType>-<id>.json`. The patient's given name is the case label the test library reads.
 
-| Case | Data | Recommendation applies? |
-| --- | --- | --- |
-| `due-no-hba1c` | Active type 2 diabetes; a blood glucose test (a near miss: not HbA1c) | Yes |
-| `due-old-hba1c` | Active diabetes; a final HbA1c on 2026-03-10 | Yes |
-| `recent-hba1c` | Active diabetes; final HbA1c tests on 2026-02-01 and 2026-09-15 | No |
-| `preliminary-only` | Active diabetes; a *preliminary* HbA1c on 2026-10-01 and a final one on 2025-11-01 | Yes |
-| `resolved-diabetes` | Diabetes with clinical status resolved | No |
-| `no-diabetes` | A patient and nothing else, so every retrieve is empty | No |
-| `child-diabetes` | Active type 1 diabetes, born 2014 | No |
+| Case | Data | Recommendation applies? | Measure: denominator, numerator |
+| --- | --- | --- | --- |
+| `due-no-hba1c` | Active type 2 diabetes; a blood glucose test (a near miss: not HbA1c) | Yes | Yes, no |
+| `due-old-hba1c` | Active diabetes; a final HbA1c on 2026-03-10 | Yes | Yes, yes |
+| `recent-hba1c` | Active diabetes; final HbA1c tests on 2026-02-01 and 2026-09-15 | No | Yes, yes |
+| `preliminary-only` | Active diabetes; a *preliminary* HbA1c on 2026-10-01 and a final one on 2025-11-01 | Yes | Yes, no |
+| `resolved-diabetes` | Diabetes with clinical status resolved | No | No, no |
+| `no-diabetes` | A patient and nothing else, so every retrieve is empty | No | No, no |
+| `child-diabetes` | Active type 1 diabetes, born 2014 | No | No, no |
 {: .grid}
 
-All cases are evaluated `"As Of"` 2026-12-01, set in `input/tests/config.jsonc`.
+The recommendation is evaluated `"As Of"` 2026-12-01, set in `input/tests/config.jsonc`. The measure
+uses its default measurement period, calendar year 2026. The same patients serve both, so one set of
+test data covers the recommendation and the [measure](measure.html).
 
 ### The test library
 
 [DiabetesHbA1cMonitoringTests](Library-DiabetesHbA1cMonitoringTests.html) includes
-DiabetesHbA1cMonitoring and defines one Boolean per test, true when the test passes:
+DiabetesHbA1cMonitoring and the measure's DiabetesHbA1cTesting, and defines one Boolean per test, true
+when the test passes (`TestInitialPopulation` and `TestNumerator` check the measure):
 
 ```cql
 define TestRecommendationApplies:
@@ -39,6 +42,8 @@ define _Passed:
     and TestHasActiveDiabetes
     and TestMostRecentHbA1cDate
     and TestRationale
+    and TestInitialPopulation
+    and TestNumerator
 ```
 
 - Tests are combined with `and`, not `AllTrue`: `AllTrue` ignores nulls, so a test that evaluated to

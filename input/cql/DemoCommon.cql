@@ -33,6 +33,19 @@ define fluent function isNotRefuted(condition FHIR.Condition):
   not (condition.verificationStatus ~ "refuted" or condition.verificationStatus ~ "entered-in-error")
 
 /*
+@description: Returns the condition's onset as an interval: a point interval for a dateTime, the
+period for a Period, and null otherwise (an age, range or string onset, or none)
+*/
+define fluent function onsetInterval(condition FHIR.Condition):
+  case
+    when condition.onset is FHIR.dateTime then
+      Interval[FHIRHelpers.ToDateTime(condition.onset as FHIR.dateTime), FHIRHelpers.ToDateTime(condition.onset as FHIR.dateTime)]
+    when condition.onset is FHIR.Period then
+      FHIRHelpers.ToInterval(condition.onset as FHIR.Period)
+    else null as Interval<DateTime>
+  end
+
+/*
 @description: Returns true if the observation has a final, amended or corrected status
 */
 define fluent function isResulted(observation FHIR.Observation):

@@ -13,9 +13,11 @@ specification, FHIR and its implementation guides (US Core, US Quality Core, CRM
 measure development guidance, the IG Publisher, the VS Code CQL extension and MADiE. Each is pinned
 to a specific version, and the agent cites where each answer comes from.
 
-**This IG** is a small worked example, built with those plugins. It is a clinical decision support
-recommendation rather than a measure, but it uses the same building blocks as a measure IG: CQL
-libraries, value sets, test patients and the IG Publisher.
+**This IG** is a small worked example, built with those plugins. It contains an example measure,
+[Adults With Diabetes: HbA1c Testing](measure.html): the percentage of adults with diabetes who had
+an HbA1c test during the year. Alongside it is a clinical decision support rule that reminds
+clinicians when a patient is due that test. The measure and the rule share their CQL, value sets and
+test patients, so you can see how quality measurement and decision support fit together.
 
 ### What you need
 
@@ -35,15 +37,15 @@ Once this is in place, you work by typing requests in plain language.
 2. **Ask for a tour.** *"Explain what this IG contains and how its pieces fit together."*
 3. **Run the tests.** *"Run the test cases and tell me whether any fail."* The agent runs every test
    patient through the CQL and reports what it found.
-4. **Make a small change.** *"Add a test patient whose diabetes is active but who had an HbA1c test
-   last month, and check that the recommendation doesn't apply."*
+4. **Make a small change.** *"Add a test patient with active diabetes who had an HbA1c test last
+   month, and check that they are in the measure's numerator."*
 5. **Review it.** Ask *"What did you change, and why?"*, then look at the changed files yourself.
 
 ### Things measure developers can ask
 
 | You want to | Ask the agent |
 | --- | --- |
-| Understand a measure's logic | *"Explain the Denominator Exclusions of this measure in plain language."* |
+| Understand a measure's logic | *"Explain the Numerator of this measure in plain language."* |
 | Write logic the recommended way | *"Write a definition for an encounter during the measurement period, following the CMS measure development patterns."* |
 | Check a library | *"Review this library against the CMS measure development style guide and the US Quality Core profiles."* |
 | Build test patients | *"Create test cases for each population, including near misses that should not count."* |
@@ -52,8 +54,10 @@ Once this is in place, you work by typing requests in plain language.
 | Understand a build report | *"Build the IG and explain every error in the QA report."* |
 {: .grid}
 
-The plugins this IG installs already include the measure skills (CMS measure development,
-US Quality Core and MADiE). This IG doesn't use them, because it isn't a measure.
+You can try the first, fourth and sixth requests on this IG's [example measure](measure.html): for
+instance, ask why the `due-no-hba1c` test patient is not in the Numerator. The example is written
+against base FHIR, so it doesn't use the plugins' skills for US measures (CMS measure development,
+US Quality Core and MADiE); those are for your own measures.
 
 ### Checking the agent's work
 
@@ -64,11 +68,14 @@ The agent speeds up the work; you remain responsible for it.
 - **Ask for sources.** The skills cite the specification, guide or source code behind each answer.
   If an answer has no source, ask for one.
 - **Read the build report.** The IG Publisher's QA report lists every problem it found. This IG keeps
-  its one known error in a list, with the reason, so anything new stands out. See
+  its one known problem in a list, with the reason, so anything new stands out. See
   [Maintaining This IG](maintenance.html).
 
 ### Where to go next
 
 - [Developing This IG With CQF Skills](skills.html): setup, and which skill helped with each step.
-- [HbA1c Monitoring Recommendation](recommendation.html): the example content.
+- [HbA1c Testing Measure](measure.html): the example measure, its populations, and its results for
+  each test patient.
+- [HbA1c Monitoring Recommendation](recommendation.html): the decision support rule the measure
+  complements.
 - [Testing](testing.html): how the test patients and the test library work.

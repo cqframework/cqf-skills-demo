@@ -1,7 +1,8 @@
 /*
-@description: Case-specific tests for DiabetesHbA1cMonitoring (and, through it, DemoCommon). Run it
-against the test cases in input/tests/Library/DiabetesHbA1cMonitoringTests with "As Of" set to
-2026-12-01 (input/tests/config.jsonc). Every test is true when it passes; _Passed combines them.
+@description: Case-specific tests for DiabetesHbA1cMonitoring and DiabetesHbA1cTesting (and, through
+them, DemoCommon). Run it against the test cases in input/tests/Library/DiabetesHbA1cMonitoringTests
+with "As Of" set to 2026-12-01 (input/tests/config.jsonc); the measure uses its default measurement
+period, calendar year 2026. Every test is true when it passes; _Passed combines them.
 */
 library DiabetesHbA1cMonitoringTests version '0.1.0'
 
@@ -9,6 +10,7 @@ using FHIR version '4.0.1'
 
 include FHIRHelpers version '4.0.1' called FHIRHelpers
 include DiabetesHbA1cMonitoring version '0.1.0' called Logic
+include DiabetesHbA1cTesting version '0.1.0' called MeasureLogic
 
 context Patient
 
@@ -63,9 +65,37 @@ define TestRationale:
     else true
   end
 
+define TestInitialPopulation:
+  case "Case"
+    when 'due-no-hba1c' then MeasureLogic."Initial Population" is true
+    when 'due-old-hba1c' then MeasureLogic."Initial Population" is true
+    when 'recent-hba1c' then MeasureLogic."Initial Population" is true
+    when 'preliminary-only' then MeasureLogic."Initial Population" is true
+    when 'resolved-diabetes' then MeasureLogic."Initial Population" is false
+    when 'no-diabetes' then MeasureLogic."Initial Population" is false
+    when 'child-diabetes' then MeasureLogic."Initial Population" is false
+    else false
+  end
+
+define TestNumerator:
+  case "Case"
+    when 'due-no-hba1c' then MeasureLogic."Numerator" is false
+    // Tested on 2026-03-10: meets the annual measure, though the recommendation says a test is due
+    when 'due-old-hba1c' then MeasureLogic."Numerator" is true
+    when 'recent-hba1c' then MeasureLogic."Numerator" is true
+    // The only 2026 result is preliminary; the final result is from 2025
+    when 'preliminary-only' then MeasureLogic."Numerator" is false
+    when 'resolved-diabetes' then MeasureLogic."Numerator" is false
+    when 'no-diabetes' then MeasureLogic."Numerator" is false
+    when 'child-diabetes' then MeasureLogic."Numerator" is false
+    else false
+  end
+
 define _Passed:
   TestCaseIsKnown
     and TestRecommendationApplies
     and TestHasActiveDiabetes
     and TestMostRecentHbA1cDate
     and TestRationale
+    and TestInitialPopulation
+    and TestNumerator

@@ -15,6 +15,7 @@ The following shared libraries are published by this implementation guide, and a
 |---|---|---|---|
 |[DemoCommon](Library-DemoCommon.html)|0.1.0|Shared status codes and fluent functions for Condition and Observation, used by the logic libraries of this IG.|[Authoring Patterns](patterns.html)|
 |[DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html)|0.1.0|Decision logic for the HbA1c monitoring recommendation: an adult with active diabetes and no resulted HbA1c test within the lookback period should have one ordered.|[HbA1c Monitoring Recommendation](recommendation.html)|
+|[DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html)|0.1.0|Population criteria for the Adults With Diabetes: HbA1c Testing measure: the share of adults with active diabetes who had a resulted HbA1c test during the measurement period.|[HbA1c Testing Measure](measure.html)|
 {: .grid}
 
 ### Test Library Index
@@ -32,7 +33,7 @@ The following test libraries exercise the declarations of the shared libraries a
 
 The following index lists the public declarations (code systems, value sets, codes, parameters, expressions, and functions) of the shared libraries, alphabetically across all libraries. Function overloads are listed by signature, and where a function has more than 3 overloads, only the first is shown. The Description column gives the `@description` of the declaration, or an italic summary where the declaration has none. The Discussed in column links to the topics of this implementation guide that discuss the declaration.
 
-[A](#declarations-a) \| [C](#declarations-c) \| [D](#declarations-d) \| [E](#declarations-e) \| [H](#declarations-h) \| [I](#declarations-i) \| [L](#declarations-l) \| [M](#declarations-m) \| [R](#declarations-r)
+[A](#declarations-a) \| [C](#declarations-c) \| [D](#declarations-d) \| [E](#declarations-e) \| [H](#declarations-h) \| [I](#declarations-i) \| [L](#declarations-l) \| [M](#declarations-m) \| [N](#declarations-n) \| [O](#declarations-o) \| [R](#declarations-r)
 
 #### A
 {: #declarations-a}
@@ -41,6 +42,7 @@ The following index lists the public declarations (code systems, value sets, cod
 |---|---|---|---|---|
 | [`"active"`](Library-DemoCommon.html) | Code | [DemoCommon](Library-DemoCommon.html) | _Code `active` from “ConditionClinicalStatusCodes”._ |  |
 | [`"Active Diabetes"`](Library-DiabetesHbA1cMonitoring.html) | Expression | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | Diabetes conditions that are clinically active and not refuted |  |
+| [`"Active Diabetes"`](Library-DiabetesHbA1cTesting.html) | Expression | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | Diabetes conditions that are clinically active, not refuted, and began before the end of the measurement period (or have no recorded onset) |  |
 | [`"As Of"`](Library-DiabetesHbA1cMonitoring.html) | Parameter | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | The point in time the recommendation is evaluated at. When not supplied, the evaluation uses the current date and time. | [HbA1c Monitoring Recommendation: The logic](recommendation.html#the-logic) |
 {: .grid}
 
@@ -58,7 +60,9 @@ The following index lists the public declarations (code systems, value sets, cod
 
 |Declaration|Kind|Library|Description|Discussed in|
 |---|---|---|---|---|
+| [`"Denominator"`](Library-DiabetesHbA1cTesting.html) | Expression | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | Everyone in the initial population | [HbA1c Testing Measure: Populations](measure.html#populations) |
 | [`"Diabetes"`](Library-DiabetesHbA1cMonitoring.html) | Value set | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | _Value set `http://fhir.org/guides/cqf/skills-demo/ValueSet/diabetes`._ | [HbA1c Monitoring Recommendation: What $apply returns](recommendation.html#what-apply-returns) |
+| [`"Diabetes"`](Library-DiabetesHbA1cTesting.html) | Value set | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | _Value set `http://fhir.org/guides/cqf/skills-demo/ValueSet/diabetes`._ |  |
 {: .grid}
 
 #### E
@@ -66,7 +70,7 @@ The following index lists the public declarations (code systems, value sets, cod
 
 |Declaration|Kind|Library|Description|Discussed in|
 |---|---|---|---|---|
-| [`effectiveInterval(FHIR.Observation)`](Library-DemoCommon.html) | Fluent function | [DemoCommon](Library-DemoCommon.html) | Returns the observation's effective time as an interval: a point interval for a dateTime or instant, the period for a Period, and null otherwise | [Authoring Patterns: Observation status and timing](patterns.html#observation-status-and-timing)<br>[Authoring Patterns: Most recent](patterns.html#most-recent) |
+| [`effectiveInterval(FHIR.Observation)`](Library-DemoCommon.html) | Fluent function | [DemoCommon](Library-DemoCommon.html) | Returns the observation's effective time as an interval: a point interval for a dateTime or instant, the period for a Period, and null otherwise | [Authoring Patterns: Observation status and timing](patterns.html#observation-status-and-timing)<br>[Authoring Patterns: Most recent](patterns.html#most-recent)<br>[HbA1c Testing Measure: Populations](measure.html#populations) |
 | [`"entered-in-error"`](Library-DemoCommon.html) | Code | [DemoCommon](Library-DemoCommon.html) | _Code `entered-in-error` from “ConditionVerificationStatusCodes”._ |  |
 | [`"Evaluation DateTime"`](Library-DiabetesHbA1cMonitoring.html) | Expression | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | The evaluation point: "As Of" if supplied, otherwise now |  |
 {: .grid}
@@ -77,9 +81,12 @@ The following index lists the public declarations (code systems, value sets, cod
 |Declaration|Kind|Library|Description|Discussed in|
 |---|---|---|---|---|
 | [`"Has Active Diabetes"`](Library-DiabetesHbA1cMonitoring.html) | Expression | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | True if the patient has at least one active, unrefuted diabetes condition | [HbA1c Monitoring Recommendation: The logic](recommendation.html#the-logic) |
+| [`"Has Active Diabetes"`](Library-DiabetesHbA1cTesting.html) | Expression | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | True if the patient has at least one diabetes condition in "Active Diabetes" |  |
 | [`"Has Recent HbA1c"`](Library-DiabetesHbA1cMonitoring.html) | Expression | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | True if a resulted HbA1c test was taken within the lookback period | [HbA1c Monitoring Recommendation: The logic](recommendation.html#the-logic) |
 | [`"HbA1c Laboratory Test"`](Library-DiabetesHbA1cMonitoring.html) | Value set | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | _Value set `http://fhir.org/guides/cqf/skills-demo/ValueSet/hba1c-laboratory-test`._ |  |
+| [`"HbA1c Laboratory Test"`](Library-DiabetesHbA1cTesting.html) | Value set | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | _Value set `http://fhir.org/guides/cqf/skills-demo/ValueSet/hba1c-laboratory-test`._ |  |
 | [`"HbA1c Lookback"`](Library-DiabetesHbA1cMonitoring.html) | Parameter | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | How long a resulted HbA1c test counts as recent | [HbA1c Monitoring Recommendation: The logic](recommendation.html#the-logic) |
+| [`"HbA1c Tests During Measurement Period"`](Library-DiabetesHbA1cTesting.html) | Expression | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | HbA1c tests with a final, amended or corrected result, taken during the measurement period | [HbA1c Testing Measure: Populations](measure.html#populations) |
 {: .grid}
 
 #### I
@@ -87,7 +94,9 @@ The following index lists the public declarations (code systems, value sets, cod
 
 |Declaration|Kind|Library|Description|Discussed in|
 |---|---|---|---|---|
+| [`"Initial Population"`](Library-DiabetesHbA1cTesting.html) | Expression | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | Adults with active diabetes | [HbA1c Testing Measure: Populations](measure.html#populations) |
 | [`"Is Adult"`](Library-DiabetesHbA1cMonitoring.html) | Expression | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | True if the patient is 18 or older at the evaluation point | [HbA1c Monitoring Recommendation: The logic](recommendation.html#the-logic) |
+| [`"Is Adult"`](Library-DiabetesHbA1cTesting.html) | Expression | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | True if the patient is 18 or older at the start of the measurement period |  |
 | [`isActive(FHIR.Condition)`](Library-DemoCommon.html) | Fluent function | [DemoCommon](Library-DemoCommon.html) | Returns true if the condition's clinical status is active, recurrence or relapse | [Authoring Patterns: Condition status](patterns.html#condition-status) |
 | [`isNotRefuted(FHIR.Condition)`](Library-DemoCommon.html) | Fluent function | [DemoCommon](Library-DemoCommon.html) | Returns true unless the condition's verification status is refuted or entered in error. A condition with no verification status is treated as not refuted. | [Authoring Patterns: Condition status](patterns.html#condition-status) |
 | [`isResulted(FHIR.Observation)`](Library-DemoCommon.html) | Fluent function | [DemoCommon](Library-DemoCommon.html) | Returns true if the observation has a final, amended or corrected status | [Authoring Patterns: Observation status and timing](patterns.html#observation-status-and-timing) |
@@ -106,9 +115,26 @@ The following index lists the public declarations (code systems, value sets, cod
 
 |Declaration|Kind|Library|Description|Discussed in|
 |---|---|---|---|---|
+| [`"Measurement Period"`](Library-DiabetesHbA1cTesting.html) | Parameter | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | The period the measure reports on. Defaults to calendar year 2026. | [HbA1c Testing Measure: Populations](measure.html#populations) |
 | [`"Most Recent HbA1c"`](Library-DiabetesHbA1cMonitoring.html) | Expression | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | The resulted HbA1c test with the latest effective time |  |
 | [`"Most Recent HbA1c Date"`](Library-DiabetesHbA1cMonitoring.html) | Expression | [DiabetesHbA1cMonitoring](Library-DiabetesHbA1cMonitoring.html) | When the most recent resulted HbA1c test was taken |  |
 | [`mostRecent(List<FHIR.Observation>)`](Library-DemoCommon.html) | Fluent function | [DemoCommon](Library-DemoCommon.html) | Returns the observation in the list whose effective time ends latest, or null if the list is empty. Observations with no effective time sort first, so they are returned only if no other observation has one. | [Authoring Patterns: Most recent](patterns.html#most-recent) |
+{: .grid}
+
+#### N
+{: #declarations-n}
+
+|Declaration|Kind|Library|Description|Discussed in|
+|---|---|---|---|---|
+| [`"Numerator"`](Library-DiabetesHbA1cTesting.html) | Expression | [DiabetesHbA1cTesting](Library-DiabetesHbA1cTesting.html) | Patients in the denominator with a resulted HbA1c test during the measurement period | [HbA1c Testing Measure: Populations](measure.html#populations) |
+{: .grid}
+
+#### O
+{: #declarations-o}
+
+|Declaration|Kind|Library|Description|Discussed in|
+|---|---|---|---|---|
+| [`onsetInterval(FHIR.Condition)`](Library-DemoCommon.html) | Fluent function | [DemoCommon](Library-DemoCommon.html) | Returns the condition's onset as an interval: a point interval for a dateTime, the period for a Period, and null otherwise (an age, range or string onset, or none) | [HbA1c Testing Measure: Populations](measure.html#populations) |
 {: .grid}
 
 #### R

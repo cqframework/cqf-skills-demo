@@ -1,7 +1,7 @@
 # CQF Skills Demo Content IG
 
-A small, synthetic FHIR R4 content IG (an HbA1c monitoring recommendation, its CQL, value sets and
-test cases) that demonstrates the cqf-skills plugins. `.claude/settings.json` declares them,
+A small, synthetic FHIR R4 content IG (an HbA1c monitoring recommendation, a complementary HbA1c
+testing measure, their CQL, value sets and test cases) that demonstrates the cqf-skills plugins. `.claude/settings.json` declares them,
 but they must be installed per clone (`claude plugin install <name>@cqf-skills --scope project`;
 see README). If a skill below isn't available, say so rather than answering from memory.
 
@@ -51,7 +51,7 @@ python scripts/gen_library_reference.py scripts/reference-config.json --root .  
 
 After changing CQL or the pages that discuss it: run the tests with cql-mcp (nothing runs them automatically), regenerate the reference, rebuild and
 run `check_qa.py`. Known publisher issues are on `input/pagecontent/maintenance.md`, and the one known
-QA error is in `scripts/known-qa-errors.txt`.
+QA error (reported for the PlanDefinition and the Measure) is in `scripts/known-qa-errors.txt`.
 
 Don't commit build outputs (`output/`, `temp/`, `template/`, `input-cache/publisher.jar`,
 `Requirements-fromNarrative.json`) or scripts in the repository root (a QA error from IG Publisher

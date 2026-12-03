@@ -1,0 +1,48 @@
+{
+  "resourceType": "Library",
+  "id": "DiabetesHbA1cTesting",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "shareable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "computable"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+      "valueCode": "publishable"
+    }
+  ],
+  "url": "http://fhir.org/guides/cqf/skills-demo/Library/DiabetesHbA1cTesting",
+  "version": "0.1.0",
+  "name": "DiabetesHbA1cTesting",
+  "title": "Diabetes HbA1c Testing Measure Logic",
+  "status": "draft",
+  "experimental": true,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "date": "2026-12-03",
+  "description": "Population criteria for the Adults With Diabetes: HbA1c Testing measure: the share of adults with active diabetes who had a resulted HbA1c test during the measurement period.",
+  "content": [
+    {
+      "id": "ig-loader-DiabetesHbA1cTesting.cql",
+      "contentType": "text/cql"
+    }
+  ]
+}

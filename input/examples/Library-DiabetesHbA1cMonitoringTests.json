@@ -38,7 +38,7 @@
     ]
   },
   "date": "2026-12-03",
-  "description": "Case-specific tests for DiabetesHbA1cMonitoring. Each test definition is true when it passes; `_Passed` combines them.",
+  "description": "Case-specific tests for DiabetesHbA1cMonitoring and DiabetesHbA1cTesting. Each test definition is true when it passes; `_Passed` combines them.",
   "content": [
     {
       "id": "ig-loader-DiabetesHbA1cMonitoringTests.cql",

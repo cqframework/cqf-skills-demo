@@ -53,6 +53,12 @@
       "uri": "http://hl7.org/fhir/uv/cpg/ImplementationGuide/hl7.fhir.uv.cpg",
       "packageId": "hl7.fhir.uv.cpg",
       "version": "2.0.0"
+    },
+    {
+      "id": "cqm",
+      "uri": "http://hl7.org/fhir/uv/cqm/ImplementationGuide/hl7.fhir.uv.cqm",
+      "packageId": "hl7.fhir.uv.cqm",
+      "version": "2.0.0"
     }
   ],
   "definition": {
@@ -69,6 +75,13 @@
           "reference": "Library/DiabetesHbA1cMonitoring"
         },
         "name": "Diabetes HbA1c Monitoring Logic",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Library/DiabetesHbA1cTesting"
+        },
+        "name": "Diabetes HbA1c Testing Measure Logic",
         "exampleBoolean": false
       },
       {
@@ -90,6 +103,13 @@
           "reference": "ActivityDefinition/order-hba1c-test"
         },
         "name": "Order HbA1c Test",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "Measure/diabetes-hba1c-testing"
+        },
+        "name": "Adults With Diabetes: HbA1c Testing",
         "exampleBoolean": false
       },
       {
@@ -130,6 +150,11 @@
         {
           "nameUrl": "recommendation.html",
           "title": "HbA1c Monitoring Recommendation",
+          "generation": "markdown"
+        },
+        {
+          "nameUrl": "measure.html",
+          "title": "HbA1c Testing Measure",
           "generation": "markdown"
         },
         {

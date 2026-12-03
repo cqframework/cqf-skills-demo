@@ -50,6 +50,7 @@ The auto-builder chooses its own publisher version, and builds with the terminol
 | A page that discusses the libraries | Regenerate the Library Reference | `library-reference` |
 | A new IG Publisher release | Ask which pinned claims the release touches, download it into `input-cache/`, rebuild, and compare `qa.json`'s counts (including `suppressed-*`) with the previous build: a reworded message can stop matching an `ignoreWarnings.txt` line | `ig-publisher` |
 | A new CRMI or CPG release | Rebuild the knowledge base and check each artifact against the profiles it claims | `crmi`, `cpg` |
+| A new Quality Measure IG release | Check the Measure against the `cqm-` profiles it claims, and rebuild. No skill covers this IG yet, so read its profiles in the package | |
 | A new clinical-reasoning release | Run `scripts/apply.sh` on the cases in [What $apply returns](recommendation.html#what-apply-returns), and compare | `plan-definition` |
 {: .grid}
 
@@ -76,8 +77,9 @@ PlanDefinition narrative builds its logic anchors from the canonical with any ve
 `hl7.fhir.uv.cql` 2.0.0, the publisher rewrites the FHIR-ModelInfo dependency to the `uv/cql` URL
 but leaves FHIRHelpers as `http://hl7.org/fhir/Library/FHIRHelpers|4.0.1`, the translator's built-in
 canonical (`CqlSubSystem.java:1552-1573`; the CQF Common branch just before it rewrites both). That
-is one QA error that the IG can't fix, and `ignoreWarnings.txt` can't suppress it. It is listed in
-`scripts/known-qa-errors.txt`.
+is a QA error for each artifact with effective data requirements (the PlanDefinition and the Measure)
+that the IG can't fix, and `ignoreWarnings.txt` can't suppress it. It is listed once in
+`scripts/known-qa-errors.txt`, which matches both.
 
 **The published Libraries don't declare their FHIR-ModelInfo and FHIRHelpers dependencies.** Using
 CQL With FHIR requires a `depends-on` related artifact for each `using` and `include` (4.5). The

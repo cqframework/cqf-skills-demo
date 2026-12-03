@@ -7,11 +7,13 @@
   "discussionPages": [
     {"file": "patterns.md", "title": "Authoring Patterns"},
     {"file": "recommendation.md", "title": "HbA1c Monitoring Recommendation"},
+    {"file": "measure.md", "title": "HbA1c Testing Measure"},
     {"file": "testing.md", "title": "Testing"}
   ],
   "libraries": [
     {"name": "DemoCommon", "pages": ["patterns.md"]},
-    {"name": "DiabetesHbA1cMonitoring", "pages": ["recommendation.md"]}
+    {"name": "DiabetesHbA1cMonitoring", "pages": ["recommendation.md"]},
+    {"name": "DiabetesHbA1cTesting", "pages": ["measure.md"]}
   ],
   "testLibraries": [
     {"name": "DiabetesHbA1cMonitoringTests", "tests": "DiabetesHbA1cMonitoring"}
