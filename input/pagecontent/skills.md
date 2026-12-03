@@ -36,7 +36,7 @@ cqf-skills (`CQF_SKILLS`, by default `../cqf-skills`).
 | `cql` | `cql` | The CQL language, the test library method (Boolean tests combined with `and` in `_Passed`), sorting in queries |
 | `cql` | `cql-ig` | Library naming, FHIRHelpers, the CQLLibrary profile, packaging CQL in a Library, types the publisher can map |
 | `cql` | `vscode-cql` | The `input/tests` layout, file names, `config.jsonc` and its `As Of` parameter, and why value sets carry an `expansion` |
-| `cql` | `library-reference` | The generated [Library Reference](reference.html) and its `--check` in CI |
+| `cql` | `library-reference` | The generated [Library Reference](reference.html) and its `--check` |
 | `cql-mcp` | `cql-mcp` | Running the test suite from the agent, and comparing runs |
 | `clinical-reasoning` | `crmi` | Which shareable, publishable and computable profiles each artifact claims, and what each requires |
 | `clinical-reasoning` | `cpg` | The recommendation definition and service request activity profiles, and the activity type pattern |

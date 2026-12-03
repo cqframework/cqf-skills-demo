@@ -12,3 +12,6 @@
 # The expansions are precomputed so the VS Code CQL extension and clinical-reasoning can use the value sets without a terminology server. Each has a used-codesystem parameter, yet IG Publisher 3.0.9 still reports both messages (observed)
 %it should list the system using the expansion parameter 'used-codesystem'
 This expansion has no parameters; in the absence of the parameters that controlled the expansion, systems may not be able to determine whether it is safe to use this expansion
+
+# scripts/ holds this repository's own maintenance tools (QA check, reference generator, $apply runner), documented in README.md and maintenance.md; nothing runs them automatically. From IG Publisher 3.0.6, git-tracked scripts in sub-folders are always a warning (skill: ig-publisher)
+%scripts or programs in sub-folders%

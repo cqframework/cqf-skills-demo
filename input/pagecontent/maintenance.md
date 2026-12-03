@@ -5,10 +5,11 @@ IG, with their evidence.
 
 ### Checks
 
-Run these from the repository root. CI (`.github/workflows/build.yml`) runs all of them on every
-pull request. The CQL tests aren't among them: they run through cql-mcp, from the agent or VS Code
-(see [Testing](testing.html#running-the-tests)), so run them before a pull request that changes the
-CQL or the test cases.
+Run these from the repository root before pushing. Every push is also built by the FHIR
+auto-builder (see [Continuous build](#continuous-build)), but it only builds: it doesn't run these
+checks or the CQL tests. The tests run through cql-mcp, from the agent or VS Code (see
+[Testing](testing.html#running-the-tests)), so run them before pushing a change to the CQL or the
+test cases.
 
 | Check | Command | Catches |
 | --- | --- | --- |
@@ -17,9 +18,29 @@ CQL or the test cases.
 | Library Reference | `python scripts/gen_library_reference.py scripts/reference-config.json --root . --check` | A reference page that no longer matches the CQL or the pages |
 {: .grid}
 
-The IG Publisher is pinned: CI downloads release 3.0.9, not `latest`. Without a pin, the version that
-builds the IG is whichever was current when someone last updated it. The template is pinned in
-`ig.ini` (`cqf.fhir.template#2.0.0`).
+Build locally with a pinned publisher, 3.0.9, downloaded into `input-cache/`: a local build then
+doesn't change with the day it's run. The template is pinned in `ig.ini` (`cqf.fhir.template#2.0.0`).
+
+### Continuous build
+
+The [FHIR auto-builder](https://github.com/FHIR/auto-ig-builder) builds every push to a public GitHub
+repository that has its GitHub App or webhook enabled, and publishes the result:
+
+| Branch | Published at |
+| --- | --- |
+| `main` | <https://build.fhir.org/ig/cqframework/cqf-skills-demo/> |
+| any other | `https://build.fhir.org/ig/cqframework/cqf-skills-demo/branches/<branch>/` |
+{: .grid}
+
+Each build's log is `build.log` in the same folder (`failure/build.log` when the build failed), and
+results are announced in the `committers/notification` stream on chat.fhir.org, topic `ig-build`.
+Branch names may use only letters, digits and `. _ + , -`: a `/` doesn't work.
+
+The auto-builder chooses its own publisher version, and builds with the terminology server rather than
+`-tx n/a`, so its `qa.txt` can differ from a local build's; the version is at the top of its
+`qa.txt`. On it, the template's scripts run only for a released version of a trusted template, which
+`cqf.fhir.template#2.0.0` is (skill: `ig-publisher`). After a build, compare its error count with
+`scripts/known-qa-errors.txt`.
 
 ### When something changes
 
@@ -27,7 +48,7 @@ builds the IG is whichever was current when someone last updated it. The templat
 | --- | --- | --- |
 | A `.cql` file | Run the tests with cql-mcp, regenerate the Library Reference, rebuild and read the CQL messages in `qa.txt` | `cql`, `vscode-cql`, `library-reference`, `ig-publisher` |
 | A page that discusses the libraries | Regenerate the Library Reference | `library-reference` |
-| A new IG Publisher release | Ask which pinned claims the release touches, change the pin in CI, rebuild, and compare `qa.json`'s counts (including `suppressed-*`) with the previous build: a reworded message can stop matching an `ignoreWarnings.txt` line | `ig-publisher` |
+| A new IG Publisher release | Ask which pinned claims the release touches, download it into `input-cache/`, rebuild, and compare `qa.json`'s counts (including `suppressed-*`) with the previous build: a reworded message can stop matching an `ignoreWarnings.txt` line | `ig-publisher` |
 | A new CRMI or CPG release | Rebuild the knowledge base and check each artifact against the profiles it claims | `crmi`, `cpg` |
 | A new clinical-reasoning release | Run `scripts/apply.sh` on the cases in [What $apply returns](recommendation.html#what-apply-returns), and compare | `plan-definition` |
 {: .grid}

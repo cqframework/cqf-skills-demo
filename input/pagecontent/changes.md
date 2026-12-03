@@ -7,4 +7,5 @@ First version:
   sets.
 - Seven synthetic test cases and the DiabetesHbA1cMonitoringTests test library.
 - The generated [Library Reference](reference.html).
-- Checks for CI: QA errors, CQL tests and the Library Reference.
+- Checks to run before pushing (QA errors and the Library Reference), and a continuous build on
+  build.fhir.org.

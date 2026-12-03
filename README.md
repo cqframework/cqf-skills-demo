@@ -15,7 +15,8 @@ carries:
 - two **value sets**;
 - seven synthetic **test cases** and a **CQL test library**;
 - a generated **Library Reference** page;
-- **checks** for CI: QA errors and whether the reference page is current.
+- **checks** to run before pushing: QA errors and whether the reference page is current;
+- a **continuous build** on build.fhir.org, at <https://build.fhir.org/ig/cqframework/cqf-skills-demo/>.
 
 All resources are hand-written JSON (no FSH). All content is synthetic and for demonstration only.
 
@@ -106,7 +107,6 @@ scripts/check_qa.py                 fails on QA errors not in known-qa-errors.tx
 scripts/apply.sh                    $apply for one test case, through the plan-definition skill
 scripts/gen_library_reference.py    copied from the library-reference skill
 .claude/settings.json               declares the cqf-skills marketplace and the plugins to install
-.github/workflows/build.yml         CI
 ```
 
 ## License

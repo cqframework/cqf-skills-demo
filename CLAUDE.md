@@ -46,10 +46,10 @@ Load the matching skill before answering or editing; its pinned, cited guidance 
 java -jar input-cache/publisher.jar -ig . -tx n/a      # build (download 3.0.9 into input-cache first)
 python scripts/check_qa.py                              # QA errors other than the known ones
 scripts/apply.sh due-old-hba1c 2026-12-01              # PlanDefinition/$apply for one case (needs CQF_SKILLS or ../cqf-skills)
-python scripts/gen_library_reference.py scripts/reference-config.json --root .   # regenerate the reference (--check in CI)
+python scripts/gen_library_reference.py scripts/reference-config.json --root .   # regenerate the reference (--check to verify)
 ```
 
-After changing CQL or the pages that discuss it: run the tests with cql-mcp (CI doesn't), regenerate the reference, rebuild and
+After changing CQL or the pages that discuss it: run the tests with cql-mcp (nothing runs them automatically), regenerate the reference, rebuild and
 run `check_qa.py`. Known publisher issues are on `input/pagecontent/maintenance.md`, and the one known
 QA error is in `scripts/known-qa-errors.txt`.
 

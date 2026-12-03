@@ -4,7 +4,7 @@
 Usage: python scripts/check_qa.py [output/qa.txt] [scripts/known-qa-errors.txt]
 
 The publisher exits 0 even when QA has errors (unless run with -no-errors), and an error listed in
-ignoreWarnings.txt is still an error (skill: ig-publisher). So CI checks qa.txt itself: every ERROR
+ignoreWarnings.txt is still an error (skill: ig-publisher). So this checks qa.txt itself: every ERROR
 line must match a pattern in known-qa-errors.txt, where each pattern follows a "# reason" line.
 Patterns are substrings, matched case-sensitively. A known error that no longer occurs is reported,
 so the list doesn't outlive the problem.

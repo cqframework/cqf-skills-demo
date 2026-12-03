@@ -56,8 +56,8 @@ define _Passed:
 | Agent | With the `cql-mcp` plugin: *"Run the DiabetesHbA1cMonitoringTests suite and report any case where `_Passed` isn't true."* The agent calls `cql_test_run_suite` (suite root `input/tests/Library`, config `input/tests/config.jsonc`); `cql_test_diff` compares two runs. |
 {: .grid}
 
-CI doesn't run the tests: cql-mcp needs an MCP client such as the agent, and the IG has no other
-runner. Run the suite before opening a pull request that changes the CQL or the test cases.
+Nothing runs the tests automatically: cql-mcp needs an MCP client such as the agent, and the FHIR
+auto-builder only builds the IG. Run the suite before pushing a change to the CQL or the test cases.
 
 **Where value sets must be depends on the rest of the folder.** The CQL language server (behind both
 VS Code and cql-mcp) picks one layout for the whole folder from what it finds (observed, not traced in
